@@ -172,6 +172,7 @@ def _get_option_from_field(
         "type": _get_type_from_field(field_info),
         "default": _get_default_value_from_field(field_info) if not multiple else [],
         "required": field_info.is_required(),
+        "envvar": field_info.json_schema_extra.get("env"),
         "help": documentation,
         "multiple": multiple,
     }
