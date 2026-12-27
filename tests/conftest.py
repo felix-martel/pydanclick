@@ -2,9 +2,12 @@ from collections.abc import Iterable
 from contextlib import nullcontext as does_not_raise
 
 import click
-from _pytest.python_api import RaisesContext
+import pytest
 
 from pydanclick.model.type_conversion import PydanclickParamType
+
+# The context manager returned by pytest.raises changed in pytest 8.4.
+RaisesContext = type(pytest.raises(ValueError))
 
 
 def assert_option_equals(actual: click.Option, expected: click.Option) -> None:
