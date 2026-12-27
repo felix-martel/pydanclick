@@ -35,7 +35,7 @@ def model_validate_kwargs(
     >>> class Bar(BaseModel):
     ...     b: Foo
     ...     c: str
-    >>> model_validate_kwargs({"arg1": 1, "arg2": "c"}, Bar, {"arg1": "b.a", "arg2": "c"})
+    >>> model_validate_kwargs({"arg1": 1, "arg2": "c"}, Bar, {"arg1": "b.a", "arg2": "c"}, unpacked_names=set())
     Bar(b=Foo(a=1), c='c')
 
     Args:

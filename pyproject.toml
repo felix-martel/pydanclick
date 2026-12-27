@@ -63,7 +63,8 @@ show_error_codes = "True"
 plugins = ['pydantic.mypy']
 
 [tool.pytest.ini_options]
-testpaths = ["tests"]
+addopts = "--doctest-modules"
+testpaths = ["tests", "pydanclick"]
 
 [tool.ruff]
 target-version = "py39"
