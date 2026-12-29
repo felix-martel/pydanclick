@@ -89,6 +89,24 @@ class PydanclickDefaultCallable(PydanclickDefault):
         return self._default.__call__(*args, **kwargs)
 
 
+class PydanclickDefaultFactory(PydanclickDefault):
+    """Non-callable sentinel for Pydantic default_factory fields.
+
+    Click must not invoke the factory when the option is omitted; otherwise the
+    produced value is treated as an explicit CLI input and ends up in
+    model_fields_set. Pydantic applies the factory when the field is absent.
+    """
+
+    def __eq__(self, value: object) -> bool:
+        return isinstance(value, PydanclickDefaultFactory) and self._default is value._default
+
+    def __bool__(self) -> bool:
+        return True
+
+    def __repr__(self) -> str:
+        return repr(self._default)
+
+
 def _get_range_from_metadata(metadata: list[Any]) -> _RangeDict:
     """Convert Pydantic numerical constraints to keyword arguments compatible with `IntRange` and `FloatRange`.
 
