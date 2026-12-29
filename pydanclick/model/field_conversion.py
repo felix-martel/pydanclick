@@ -8,7 +8,7 @@ from pydantic.fields import FieldInfo
 from pydantic_core import PydanticUndefined
 
 from pydanclick.model.field_collection import _Field
-from pydanclick.model.type_conversion import PydanclickDefault, PydanclickDefaultCallable, _get_type_from_field
+from pydanclick.model.type_conversion import PydanclickDefault, PydanclickDefaultFactory, _get_type_from_field
 from pydanclick.types import ArgumentName, DottedFieldName, OptionName, _ParameterKwargs
 from pydanclick.utils import kebab_case_to_snake_case, snake_case_to_kebab_case, strip_option_name
 
@@ -193,5 +193,5 @@ def _get_default_value_from_field(field: FieldInfo) -> Union[Any, Callable[[], A
         if field.default is not PydanticUndefined:
             return PydanclickDefault(field.default)
         elif field.default_factory is not None:
-            return PydanclickDefaultCallable(field.default_factory)
+            return PydanclickDefaultFactory(field.default_factory)
     return None
